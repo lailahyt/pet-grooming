@@ -1,0 +1,344 @@
+:root {
+    --bg: #F6EFE6;
+    --surface: #E9DCCB;
+    --text: #2B1D14;
+    --accent: #A8643A;
+    --accent-dark: #94562F;
+    --muted: #8C7B6B;
+    --ok: #5E7F5B;
+    --danger: #A3453A;
+    --white: #FFFFFF;
+    --font-judul: 'Fraunces', Georgia, serif;
+    --font-isi: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --t: 150ms ease;
+
+    /* Timpa variabel Bootstrap agar sesuai palet */
+    --bs-body-bg: var(--bg);
+    --bs-body-color: var(--text);
+    --bs-body-font-family: var(--font-isi);
+    --bs-body-font-size: 16px;
+    --bs-link-color: var(--accent);
+    --bs-link-hover-color: var(--accent-dark);
+    --bs-border-radius: 12px;
+    --bs-form-invalid-color: var(--danger);
+    --bs-form-invalid-border-color: var(--danger);
+}
+
+h1,
+h2,
+h3,
+h4,
+.brand {
+    font-family: var(--font-judul);
+}
+
+h1 {
+    font-size: 1.75rem;
+}
+
+h2 {
+    font-size: 1.25rem;
+}
+
+@media (min-width: 768px) {
+    h1 {
+        font-size: 2.25rem;
+    }
+}
+
+.text-muted-c {
+    color: var(--muted) !important;
+}
+
+.bg-surface {
+    background: var(--surface) !important;
+}
+
+.brand {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--text);
+    text-decoration: none;
+}
+
+/* ---------- Tombol ---------- */
+.btn {
+    --bs-btn-border-radius: 12px;
+    --bs-btn-font-weight: 600;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--t);
+}
+
+.btn-primary {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--accent);
+    --bs-btn-border-color: var(--accent);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--accent-dark);
+    --bs-btn-hover-border-color: var(--accent-dark);
+    --bs-btn-active-bg: var(--accent-dark);
+    --bs-btn-active-border-color: var(--accent-dark);
+    --bs-btn-disabled-color: var(--muted);
+    --bs-btn-disabled-bg: var(--surface);
+    --bs-btn-disabled-border-color: var(--surface);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--accent);
+    --bs-btn-border-color: var(--accent);
+    --bs-btn-hover-color: var(--accent);
+    --bs-btn-hover-bg: rgba(168, 100, 58, .08);
+    --bs-btn-hover-border-color: var(--accent);
+    --bs-btn-active-color: var(--accent);
+    --bs-btn-active-bg: rgba(168, 100, 58, .15);
+    --bs-btn-active-border-color: var(--accent);
+}
+
+.btn-outline-danger {
+    --bs-btn-color: var(--danger);
+    --bs-btn-border-color: var(--danger);
+    --bs-btn-hover-bg: rgba(163, 69, 58, .08);
+    --bs-btn-hover-color: var(--danger);
+    --bs-btn-hover-border-color: var(--danger);
+}
+
+/* ---------- Kartu ---------- */
+.card {
+    --bs-card-bg: var(--surface);
+    --bs-card-border-width: 0;
+    --bs-card-border-radius: 16px;
+    --bs-card-inner-border-radius: 16px;
+    animation: muncul 200ms ease both;
+}
+
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.harga {
+    font-family: var(--font-judul);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.langkah .no {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+}
+
+/* ---------- Form ---------- */
+.form-wrap {
+    max-width: 560px;
+}
+
+.form-label {
+    font-weight: 600;
+    font-size: .875rem;
+    margin-bottom: 4px;
+}
+
+.form-control,
+.form-select {
+    min-height: 48px;
+    border: 2px solid var(--surface);
+    border-radius: 12px;
+    background-color: var(--white);
+    color: var(--text);
+    transition: border-color var(--t);
+}
+
+textarea.form-control {
+    min-height: 96px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 .2rem rgba(168, 100, 58, .15);
+    background-color: var(--white);
+    color: var(--text);
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: var(--danger);
+}
+
+.invalid-feedback {
+    font-size: .875rem;
+}
+
+.alert-error {
+    background: #F3DDD9;
+    color: var(--danger);
+    border: 1px solid var(--danger);
+    border-radius: 12px;
+}
+
+.alert-ok {
+    background: #DDE7DB;
+    color: #3F5A3D;
+    border: 1px solid var(--ok);
+    border-radius: 12px;
+}
+
+/* Kartu layanan yang bisa dipilih (memakai .btn-check dari Bootstrap) */
+.layanan-kartu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background: var(--surface);
+    border: 2px solid transparent;
+    border-radius: 16px;
+    padding: 16px;
+    cursor: pointer;
+    transition: border-color var(--t);
+}
+
+.layanan-kartu .centang {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid var(--muted);
+    display: grid;
+    place-items: center;
+    color: transparent;
+    font-size: 14px;
+    transition: all var(--t);
+}
+
+.btn-check:checked+.layanan-kartu {
+    border-color: var(--accent);
+}
+
+.btn-check:checked+.layanan-kartu .centang {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.btn-check:focus-visible+.layanan-kartu {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Pilihan jam */
+.legenda {
+    font-size: .8125rem;
+    color: var(--muted);
+}
+
+.legenda i {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    display: inline-block;
+    border: 2px solid var(--surface);
+    background: var(--white);
+    vertical-align: -2px;
+    margin-right: 4px;
+}
+
+.legenda .l-pilih {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.legenda .l-penuh {
+    background: var(--surface);
+}
+
+.jam {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    border-radius: 12px;
+    border: 2px solid var(--surface);
+    background: var(--white);
+    color: var(--text);
+    font-family: var(--font-isi);
+    font-size: .9375rem;
+    font-weight: 600;
+    transition: background var(--t), color var(--t), border-color var(--t);
+}
+
+.jam:hover:not(:disabled) {
+    border-color: var(--accent);
+}
+
+.jam.is-selected {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.jam:disabled {
+    background: var(--surface);
+    border-color: var(--surface);
+    color: var(--muted);
+    text-decoration: line-through;
+    cursor: not-allowed;
+}
+
+.jam-pesan {
+    color: var(--muted);
+    font-size: .875rem;
+    padding: 8px 0;
+}
+
+/* Tombol kirim menempel di bawah layar HP */
+.sticky-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1030;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: var(--bg);
+    border-top: 1px solid var(--surface);
+}
+
+.sticky-bar .btn {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    display: flex;
+}
+
+.has-sticky {
+    padding-bottom: 88px;
+}
+
+@media (min-width: 768px) {
+    .sticky-bar {
+        position: static;
+        border: 0;
+        padding: 0;
+        background: transparent;
+    }
+
+    .has-sticky {
+        padding-bottom: 0;
+    }
+}
