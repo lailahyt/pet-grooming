@@ -30,10 +30,10 @@
                                 class="fw-semibold">Rp{{ number_format($l->harga, 0, ',', '.') }}</span>
                         </div>
                         <div class="d-flex gap-2">
-                            <a class="btn btn-outline-primary flex-grow-1"
-                                href="{{ route('admin.layanan.edit', $l) }}">Ubah</a>
-                            <form method="POST" action="{{ route('admin.layanan.toggle', $l) }}" class="flex-grow-1"
-                                @if ($l->aktif) onsubmit="return confirm('Nonaktifkan layanan {{ $l->nama }}? Layanan ini tidak akan muncul di form booking.');" @endif>
+                            <a class="btn btn-outline-primary grow" href="{{ route('admin.layanan.edit', $l) }}">Ubah</a>
+                            <form method="POST" action="{{ route('admin.layanan.toggle', $l) }}" class="grow"
+                                @if ($l->aktif) data-konfirmasi="Layanan {{ $l->nama }} tidak akan muncul di form booking. Booking lama tetap tersimpan."
+                                    data-judul="Nonaktifkan layanan?" data-tombol="Ya, nonaktifkan" data-gaya="danger" @endif>
                                 @csrf
                                 <button type="submit"
                                     class="btn {{ $l->aktif ? 'btn-outline-danger' : 'btn-primary' }} w-100">

@@ -68,7 +68,8 @@
 
             @if ($bisaBatal)
                 <form method="POST" action="{{ route('booking.batal', $booking->kode) }}"
-                    onsubmit="return confirm('Yakin ingin membatalkan booking {{ $booking->kode }}?');">
+                    data-konfirmasi="Booking {{ $booking->kode }} akan dibatalkan dan jamnya bisa dipesan orang lain."
+                    data-judul="Batalkan booking?" data-tombol="Ya, batalkan" data-gaya="danger">
                     @csrf
                     <input type="hidden" name="no_wa" value="{{ $noWa }}">
                     <button type="submit" class="btn btn-outline-danger w-100">Batalkan Booking</button>

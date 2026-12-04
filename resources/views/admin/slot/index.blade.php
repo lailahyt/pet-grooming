@@ -24,7 +24,8 @@
                         </div>
                         <div class="mb-3 small">{{ $s->alasan ?: 'Tanpa keterangan' }}</div>
                         <form method="POST" action="{{ route('admin.slot.destroy', $s) }}"
-                            onsubmit="return confirm('Buka kembali slot ini?');">
+                            data-konfirmasi="Slot ini akan dibuka kembali dan jamnya bisa dipesan pelanggan."
+                            data-judul="Buka kembali slot?" data-tombol="Ya, buka kembali" data-gaya="danger">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn btn-outline-danger w-100">Hapus (buka kembali)</button>

@@ -56,7 +56,7 @@
         </div>
     @else
         {{-- Komputer: tabel --}}
-        <div class="d-none d-md-block">
+        <div class="d-none d-md-block table-responsive">
             <table class="table tabel-booking">
                 <thead>
                     <tr>

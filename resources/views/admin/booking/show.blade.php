@@ -61,13 +61,15 @@
 
             @if ($booking->status === 'terkonfirmasi')
                 <form method="POST" action="{{ route('admin.booking.selesai', $booking) }}"
-                    onsubmit="return confirm('Tandai booking {{ $booking->kode }} sebagai selesai?');">
+                    data-konfirmasi="Booking {{ $booking->kode }} akan ditandai selesai." data-judul="Tandai selesai?"
+                    data-tombol="Ya, tandai selesai" data-gaya="primary">
                     @csrf
                     <button class="btn btn-outline-primary w-100" type="submit">Tandai Selesai</button>
                 </form>
 
                 <form method="POST" action="{{ route('admin.booking.batal', $booking) }}"
-                    onsubmit="return confirm('Yakin membatalkan booking {{ $booking->kode }}? Jamnya akan kosong lagi.');">
+                    data-konfirmasi="Booking {{ $booking->kode }} akan dibatalkan dan jamnya kosong lagi."
+                    data-judul="Batalkan booking?" data-tombol="Ya, batalkan" data-gaya="danger">
                     @csrf
                     <button class="btn btn-outline-danger w-100" type="submit">Batalkan Booking</button>
                 </form>

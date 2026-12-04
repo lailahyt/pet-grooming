@@ -134,7 +134,10 @@ class AdminKelolaTest extends TestCase
 
     public function test_layanan_nonaktif_hilang_dari_beranda_form_dan_slot(): void
     {
-        $this->actingAs($this->admin)->post('/admin/layanan/' . $this->mandi->id . '/aktif');
+        $this->actingAs($this->admin)
+            ->followingRedirects()
+            ->post('/admin/layanan/' . $this->mandi->id . '/aktif')
+            ->assertOk();
 
         $this->get('/')->assertOk()->assertDontSee('Mandi Biasa');
         $this->get('/booking')->assertOk()->assertDontSee('Mandi Biasa');

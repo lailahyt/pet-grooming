@@ -15,6 +15,8 @@
 </head>
 
 <body class="@yield('body-class')">
+    @include('partials.flash')
+    @include('partials.modal-konfirmasi')
     <header class="py-3">
         <div class="container">
             <a class="brand" href="{{ route('beranda') }}">{{ config('grooming.nama_usaha') }}</a>
@@ -29,7 +31,10 @@
         <div class="container">Demo sistem booking · data hanya contoh</div>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{{ asset('js/tanggal.js') }}"></script>
+    <script src="{{ asset('js/toast.js') }}"></script>
+    <script src="{{ asset('js/konfirmasi.js') }}"></script>
     @stack('scripts')
 </body>
 

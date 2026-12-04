@@ -520,3 +520,164 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     flex: 1 1 0;
     min-width: 0;
 }
+
+/* Tombol kecil tetap minimal 48 px di HP (menimpa style="min-height:40px") */
+@media (max-width: 767.98px) {
+    .btn.btn-sm {
+        min-height: 48px !important;
+    }
+}
+
+/* Keterangan kecil minimal 13 px */
+.bottom-nav a {
+    font-size: .8125rem;
+}
+
+/* Hormati pengguna yang mematikan animasi */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Tabel tidak pernah melebihi layar */
+.table-responsive {
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ---------- Toast ---------- */
+.toast-atas {
+    z-index: 1090;
+    /* di atas tombol kirim dan navigasi bawah */
+    /* Turun di bawah bar atas (68 px) supaya tombol profil tidak tertutup */
+    top: 68px !important;
+    padding-top: 8px !important;
+}
+
+.toast-app {
+    border: 0;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 1rem;
+    box-shadow: 0 6px 20px rgba(43, 29, 20, .25);
+}
+
+.toast-ok {
+    background: var(--ok);
+}
+
+.toast-error {
+    background: var(--danger);
+}
+
+.toast-app .toast-body {
+    padding: 14px 16px;
+}
+
+@media (max-width: 575.98px) {
+    .toast-atas {
+        left: 0;
+        width: 100%;
+    }
+
+    .toast-app {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+/* ---------- Modal konfirmasi ---------- */
+.modal-app {
+    background: var(--bg);
+    border: 0;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(43, 29, 20, .25);
+}
+
+.modal-backdrop {
+    --bs-backdrop-bg: #2B1D14;
+    --bs-backdrop-opacity: .45;
+}
+
+.btn-danger {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--danger);
+    --bs-btn-border-color: var(--danger);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #8C392F;
+    --bs-btn-hover-border-color: #8C392F;
+    --bs-btn-active-bg: #8C392F;
+    --bs-btn-active-border-color: #8C392F;
+    --bs-btn-disabled-bg: var(--surface);
+    --bs-btn-disabled-border-color: var(--surface);
+    --bs-btn-disabled-color: var(--muted);
+}
+
+/* ---------- Akun admin di bar atas ---------- */
+.admin-topbar {
+    min-height: 68px;
+}
+
+.user-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 4px 14px 4px 4px;
+    background: var(--surface);
+    border: 0;
+    border-radius: 999px;
+    color: var(--text);
+    transition: background var(--t);
+}
+
+.user-chip:hover,
+.user-chip[aria-expanded="true"] {
+    background: #E2D2BE;
+}
+
+.user-chip .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+}
+
+@media (max-width: 767.98px) {
+    .user-chip {
+        padding: 4px;
+    }
+
+    /* HP: hanya lingkaran inisial */
+}
+
+.menu-user {
+    min-width: 220px;
+    padding: 8px;
+    background: var(--white);
+    border: 0;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(43, 29, 20, .18);
+}
+
+.menu-user .dropdown-item {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    border-radius: 8px;
+    color: var(--danger);
+    font-weight: 600;
+}
+
+.menu-user .dropdown-item:hover {
+    background: #F3DDD9;
+    color: var(--danger);
+}
