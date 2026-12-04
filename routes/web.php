@@ -7,6 +7,9 @@ use App\Http\Controllers\BookingController;
 use App\Http\Controllers\CekBookingController;
 use App\Http\Controllers\Admin\BookingController as AdminBookingController;
 use App\Http\Controllers\Admin\LoginController;
+use App\Http\Controllers\Admin\LayananController;
+use App\Http\Controllers\Admin\PengaturanController;
+use App\Http\Controllers\Admin\SlotTutupController;
 
 
 Route::get('/', [BerandaController::class, 'index'])->name('beranda');
@@ -37,8 +40,18 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::post('/booking/{booking}/selesai', [AdminBookingController::class, 'selesai'])->name('booking.selesai');
     Route::post('/booking/{booking}/batal', [AdminBookingController::class, 'batal'])->name('booking.batal');
 
-    // Sementara, diganti di Langkah 7
-    Route::get('/layanan', fn() => view('admin.segera', ['judul' => 'Layanan']))->name('layanan.index');
-    Route::get('/slot-tutup', fn() => view('admin.segera', ['judul' => 'Tutup Slot']))->name('slot.index');
-    Route::get('/pengaturan', fn() => view('admin.segera', ['judul' => 'Pengaturan']))->name('pengaturan.edit');
+    Route::get('/layanan', [LayananController::class, 'index'])->name('layanan.index');
+    Route::get('/layanan/tambah', [LayananController::class, 'create'])->name('layanan.create');
+    Route::post('/layanan', [LayananController::class, 'store'])->name('layanan.store');
+    Route::get('/layanan/{layanan}/ubah', [LayananController::class, 'edit'])->name('layanan.edit');
+    Route::put('/layanan/{layanan}', [LayananController::class, 'update'])->name('layanan.update');
+    Route::post('/layanan/{layanan}/aktif', [LayananController::class, 'toggle'])->name('layanan.toggle');
+
+    Route::get('/slot-tutup', [SlotTutupController::class, 'index'])->name('slot.index');
+    Route::get('/slot-tutup/tambah', [SlotTutupController::class, 'create'])->name('slot.create');
+    Route::post('/slot-tutup', [SlotTutupController::class, 'store'])->name('slot.store');
+    Route::delete('/slot-tutup/{slot}', [SlotTutupController::class, 'destroy'])->name('slot.destroy');
+
+    Route::get('/pengaturan', [PengaturanController::class, 'edit'])->name('pengaturan.edit');
+    Route::put('/pengaturan', [PengaturanController::class, 'update'])->name('pengaturan.update');
 });

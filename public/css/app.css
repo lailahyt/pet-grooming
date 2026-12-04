@@ -511,3 +511,12 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     cursor: pointer;
     padding: 8px;
 }
+
+.grow {
+    flex-grow: 1;
+}
+
+.admin-body {
+    flex: 1 1 0;
+    min-width: 0;
+}

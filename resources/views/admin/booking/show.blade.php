@@ -3,9 +3,9 @@
 @section('judul', 'Detail ' . $booking->kode)
 
 @section('isi')
-    <a class="d-inline-block mb-3"
+    <a class="btn btn-outline-primary btn-sm px-3 mb-3" style="min-height:40px"
         href="{{ route('admin.booking.index', ['tanggal' => $booking->tanggal->toDateString()]) }}">
-        ← Kembali ke daftar
+        <i class="bi bi-arrow-left me-2"></i>Kembali ke daftar
     </a>
 
     <div style="max-width:640px">

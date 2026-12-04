@@ -46,7 +46,7 @@
             </div>
         </aside>
 
-        <div class="grow min-w-0">
+        <div class="admin-body">
             {{-- Bar atas (HP) --}}
             <header class="d-md-none d-flex align-items-center justify-content-between px-3 py-2">
                 <a class="brand" href="{{ route('admin.booking.index') }}">{{ config('grooming.nama_usaha') }}</a>
