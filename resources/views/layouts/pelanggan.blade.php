@@ -29,6 +29,7 @@
         <div class="container">Demo sistem booking · data hanya contoh</div>
     </footer>
 
+    <script src="{{ asset('js/tanggal.js') }}"></script>
     @stack('scripts')
 </body>
 

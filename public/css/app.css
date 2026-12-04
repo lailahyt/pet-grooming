@@ -364,3 +364,150 @@ textarea.form-control {
 .badge-batal {
     background: var(--danger);
 }
+
+/* ---------- Admin ---------- */
+.min-w-0 {
+    min-width: 0;
+}
+
+.admin-side {
+    width: 240px;
+    flex: none;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    background: var(--surface);
+}
+
+.admin-side .nav-item-a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 0 16px;
+    border-radius: 12px;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    transition: background var(--t), color var(--t);
+}
+
+.admin-side .nav-item-a:hover {
+    background: rgba(168, 100, 58, .12);
+}
+
+.admin-side .nav-item-a.active {
+    background: var(--accent);
+    color: #fff;
+}
+
+.bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1030;
+    display: flex;
+    background: var(--white);
+    border-top: 1px solid var(--surface);
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+.bottom-nav a {
+    flex: 1;
+    text-align: center;
+    padding: 8px 4px;
+    min-height: 56px;
+    font-size: .75rem;
+    color: var(--text);
+    text-decoration: none;
+    transition: color var(--t);
+}
+
+.bottom-nav a i {
+    display: block;
+    font-size: 1.35rem;
+    line-height: 1.4;
+}
+
+.bottom-nav a.active {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.admin-main {
+    padding-bottom: 88px;
+}
+
+@media (min-width: 768px) {
+    .admin-main {
+        padding-bottom: 32px;
+    }
+}
+
+.ringkas {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+    height: 100%;
+}
+
+.ringkas .angka {
+    font-family: var(--font-judul);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.ringkas .label {
+    font-size: .8125rem;
+}
+
+.b-card {
+    display: block;
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 16px;
+    color: var(--text);
+    text-decoration: none;
+    transition: background var(--t);
+}
+
+.b-card:hover {
+    background: #E2D2BE;
+    color: var(--text);
+}
+
+.b-jam {
+    font-family: var(--font-judul);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.tabel-booking {
+    --bs-table-bg: transparent;
+    vertical-align: middle;
+}
+
+.tabel-booking th {
+    font-size: .8125rem;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+input[type="date"].form-control {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    text-align: left;
+    cursor: pointer;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    padding: 8px;
+}
