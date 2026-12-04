@@ -38,7 +38,7 @@
 
         <div class="d-grid gap-2">
             <a class="btn btn-primary" target="_blank" rel="noopener" href="{{ $linkWa }}">Kirim ke WA Admin</a>
-            <a class="btn btn-outline-danger" href="{{ url('/cek-booking') }}">Batalkan Booking</a>
+            <a class="btn btn-outline-danger" href="{{ url('/cek-booking?kode=' . $booking->kode) }}">Batalkan Booking</a>
             <a class="btn btn-outline-primary" href="{{ route('beranda') }}">Kembali ke Beranda</a>
         </div>
     </div>

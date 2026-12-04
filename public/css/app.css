@@ -342,3 +342,25 @@ textarea.form-control {
         padding-bottom: 0;
     }
 }
+
+/* ---------- Badge status ---------- */
+.badge-status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: .8125rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.badge-ok {
+    background: var(--ok);
+}
+
+.badge-selesai {
+    background: var(--muted);
+}
+
+.badge-batal {
+    background: var(--danger);
+}

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Carbon\Carbon;
 
 class Booking extends Model
 {
@@ -31,5 +32,17 @@ class Booking extends Model
     public function layanan(): BelongsTo
     {
         return $this->belongsTo(Layanan::class, 'layanan_id');
+    }
+
+    public function waktuMulai(): Carbon
+    {
+        return Carbon::parse($this->tanggal->toDateString() . ' ' . $this->jam_mulai);
+    }
+
+    /** Masih terkonfirmasi, dan sisa waktu sampai jam mulai >= batas (jam). */
+    public function bisaDibatalkan(int $batasJam): bool
+    {
+        return $this->status === 'terkonfirmasi'
+            && ($this->waktuMulai()->timestamp - now()->timestamp) >= $batasJam * 3600;
     }
 }
