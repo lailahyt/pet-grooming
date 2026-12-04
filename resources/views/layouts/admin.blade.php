@@ -79,7 +79,7 @@
                 </div>
             </header>
 
-            <main class="admin-main container-fluid px-3 px-md-4 py-3">
+            <main class="admin-main container-fluid px-3 px-md-4 pt-3">
                 @yield('isi')
             </main>
         </div>

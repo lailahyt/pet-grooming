@@ -436,12 +436,12 @@ textarea.form-control {
 }
 
 .admin-main {
-    padding-bottom: 88px;
+    padding-bottom: calc(88px + env(safe-area-inset-bottom)) !important;
 }
 
 @media (min-width: 768px) {
     .admin-main {
-        padding-bottom: 32px;
+        padding-bottom: 32px !important;
     }
 }
 
