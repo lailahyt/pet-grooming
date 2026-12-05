@@ -6,6 +6,10 @@
 @php
     $oldRas = old('ras');
     $rasLainnya = $oldRas === 'Lainnya';
+    $pilihanRas = ['Persia', 'Anggora', 'Domestik', 'Maine Coon', 'Lainnya'];
+
+    $oldTanggal = old('tanggal');
+    $hariKartu = collect(range(0, 13))->map(fn($i) => now()->startOfDay()->addDays($i));
 @endphp
 
 @section('isi')
@@ -48,16 +52,18 @@
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label" for="ras">Jenis ras</label>
-                    <select class="form-select @error('ras') is-invalid @enderror" id="ras" name="ras" required>
-                        <option value="">Pilih ras</option>
-                        @foreach ($daftarRas as $r)
-                            <option value="{{ $r }}" @selected($oldRas === $r)>{{ $r }}</option>
+                    <div class="form-label" id="label-ras">Jenis ras</div>
+                    <div class="pilih-grup" role="radiogroup" aria-labelledby="label-ras">
+                        @foreach ($pilihanRas as $r)
+                            <div>
+                                <input type="radio" class="btn-check" name="ras" id="ras-opsi-{{ $loop->index }}"
+                                    value="{{ $r }}" autocomplete="off" @checked($oldRas === $r)>
+                                <label class="pilih-opsi" for="ras-opsi-{{ $loop->index }}">{{ $r }}</label>
+                            </div>
                         @endforeach
-                        <option value="Lainnya" @selected($rasLainnya)>Lainnya</option>
-                    </select>
+                    </div>
                     @error('ras')
-                        <div class="invalid-feedback">{{ $message }}</div>
+                        <div class="text-danger small mt-1">{{ $message }}</div>
                     @enderror
                 </div>
 
@@ -134,11 +140,28 @@
                 <h2 class="mb-3">3. Jadwal</h2>
 
                 <div class="mb-2">
-                    <label class="form-label" for="tanggal">Tanggal</label>
-                    <input class="form-control @error('tanggal') is-invalid @enderror" type="date" id="tanggal"
-                        name="tanggal" value="{{ old('tanggal') }}" min="{{ now()->toDateString() }}" required>
+                    <div class="form-label" id="label-tanggal">Tanggal</div>
+
+                    <div class="hari-scroll" id="hari-scroll" role="radiogroup" aria-labelledby="label-tanggal">
+                        @foreach ($hariKartu as $i => $h)
+                            <div>
+                                <input type="radio" class="btn-check" name="tanggal_kartu"
+                                    id="hari-{{ $i }}" value="{{ $h->toDateString() }}" autocomplete="off"
+                                    @checked($oldTanggal === $h->toDateString())>
+                                <label class="hari-kartu" for="hari-{{ $i }}"
+                                    title="{{ $h->translatedFormat('l, j F Y') }}">
+                                    <span class="hari-tag">{{ $i === 0 ? 'Hari ini' : '' }}</span>
+                                    <span class="hari-nama">{{ $h->translatedFormat('D') }}</span>
+                                    <span class="hari-angka">{{ $h->translatedFormat('j') }}</span>
+                                    <span class="hari-bulan">{{ $h->translatedFormat('M') }}</span>
+                                </label>
+                            </div>
+                        @endforeach
+                    </div>
+
+                    <input type="hidden" name="tanggal" id="tanggal" value="{{ old('tanggal') }}">
                     @error('tanggal')
-                        <div class="invalid-feedback">{{ $message }}</div>
+                        <div class="text-danger small mt-1">{{ $message }}</div>
                     @enderror
                 </div>
 

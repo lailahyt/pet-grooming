@@ -681,3 +681,111 @@ input[type="date"]::-webkit-calendar-picker-indicator {
     background: #F3DDD9;
     color: var(--danger);
 }
+
+/* ---------- Pilihan tanggal (kartu hari) ---------- */
+.hari-scroll {
+    position: relative;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 4px 12px;
+    margin: 0 -4px;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+}
+
+.hari-scroll>div {
+    flex: none;
+    scroll-snap-align: start;
+}
+
+.hari-kartu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 72px;
+    min-height: 96px;
+    padding: 8px;
+    background: var(--surface);
+    color: var(--text);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    line-height: 1.25;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    transition: background var(--t), color var(--t), border-color var(--t);
+}
+
+.hari-kartu:hover {
+    border-color: var(--accent);
+}
+
+.hari-tag {
+    min-height: 1.1em;
+    font-size: .8125rem;
+    font-weight: 600;
+}
+
+.hari-nama {
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.hari-angka {
+    font-family: var(--font-judul);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.hari-bulan {
+    font-size: .875rem;
+}
+
+.btn-check:checked+.hari-kartu {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.btn-check:focus-visible+.hari-kartu,
+.btn-check:focus-visible+.pilih-opsi {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+/* ---------- Pilihan ras (gaya sama dengan tombol jam) ---------- */
+.pilih-grup {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pilih-opsi {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 16px;
+    background: var(--white);
+    color: var(--text);
+    border: 2px solid var(--surface);
+    border-radius: 12px;
+    font-size: .9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: background var(--t), color var(--t), border-color var(--t);
+}
+
+.pilih-opsi:hover {
+    border-color: var(--accent);
+}
+
+.btn-check:checked+.pilih-opsi {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}

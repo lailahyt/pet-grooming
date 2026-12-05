@@ -2,14 +2,17 @@
     var form = document.getElementById('form-booking');
     if (!form) return;
 
-    var tanggal = document.getElementById('tanggal');
+    var tanggal = document.getElementById('tanggal');           // input tersembunyi (YYYY-MM-DD)
+    var kartuHari = form.querySelectorAll('input[name="tanggal_kartu"]');
+    var hariScroll = document.getElementById('hari-scroll');
     var layananInputs = form.querySelectorAll('input[name="layanan_id"]');
+    var rasRadios = form.querySelectorAll('input[name="ras"]');
+    var rasWrap = document.getElementById('ras-lainnya-wrap');
+    var rasInput = document.getElementById('ras_lainnya');
     var jamInput = document.getElementById('jam_mulai');
     var grid = document.getElementById('jam-grid');
     var hariTeks = document.getElementById('hari-teks');
     var btnKirim = document.getElementById('btn-kirim');
-    var ras = document.getElementById('ras');
-    var rasWrap = document.getElementById('ras-lainnya-wrap');
     var slotUrl = form.dataset.slotUrl;
     var requestKe = 0;
 
@@ -124,23 +127,49 @@
             });
     }
 
-    // Ganti layanan: jam yang sudah dipilih direset karena durasi berubah
+    // ---------- Tanggal: kartu hari mengisi input tersembunyi ----------
+    function geserKeKartuTerpilih() {
+        for (var i = 0; i < kartuHari.length; i++) {
+            if (kartuHari[i].checked) {
+                var label = kartuHari[i].nextElementSibling;
+                hariScroll.scrollLeft = label.offsetLeft - (hariScroll.clientWidth - label.offsetWidth) / 2;
+                return;
+            }
+        }
+    }
+
+    for (var h = 0; h < kartuHari.length; h++) {
+        kartuHari[h].addEventListener('change', function (e) {
+            if (!e.target.checked) return;
+            tanggal.value = e.target.value;
+            setJam('');
+            muatJam('');
+        });
+    }
+
+    // ---------- Ganti layanan: jam direset karena durasi berubah ----------
     for (var i = 0; i < layananInputs.length; i++) {
         layananInputs[i].addEventListener('change', function () {
             setJam('');
             muatJam('');
         });
     }
-    tanggal.addEventListener('change', function () {
-        setJam('');
-        muatJam('');
-    });
 
-    // Isian "Lainnya" pada ras
-    ras.addEventListener('change', function () {
-        rasWrap.hidden = ras.value !== 'Lainnya';
-    });
+    // ---------- Ras: kolom teks muncul jika "Lainnya" ----------
+    function aturRas(fokus) {
+        var lain = false;
+        for (var r = 0; r < rasRadios.length; r++) {
+            if (rasRadios[r].checked && rasRadios[r].value === 'Lainnya') lain = true;
+        }
+        rasWrap.hidden = !lain;
+        if (lain && fokus) rasInput.focus();
+    }
+    for (var r = 0; r < rasRadios.length; r++) {
+        rasRadios[r].addEventListener('change', function () { aturRas(true); });
+    }
+    aturRas(false);
 
     // Saat halaman dibuka lagi dengan data lama (setelah error validasi)
+    geserKeKartuTerpilih();
     muatJam(form.dataset.oldJam || '');
-})();s
+})();
